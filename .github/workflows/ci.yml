@@ -48,7 +48,7 @@ jobs:
           fi
           cat smoke/links.csv
           grep -q '^smoke/missing.html,404,BROKEN,smoke/broken.html' smoke/links.csv
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.0
       # uv installs the Python that .python-version names.
       - run: uv sync --locked
       # The same chain as the Makefile; the aggregate must count the one
