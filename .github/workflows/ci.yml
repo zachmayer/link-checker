@@ -29,7 +29,7 @@ jobs:
           advanced-security: false
           annotations: true
       # Node 26 is the current LTS line; linkinator 8 needs Node 22 or newer.
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: "26"
       - run: npm ci
@@ -48,7 +48,7 @@ jobs:
           fi
           cat smoke/links.csv
           grep -q '^smoke/missing.html,404,BROKEN,smoke/broken.html' smoke/links.csv
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
       # uv installs the Python that .python-version names.
       - run: uv sync --locked
       # The same chain as the Makefile; the aggregate must count the one
